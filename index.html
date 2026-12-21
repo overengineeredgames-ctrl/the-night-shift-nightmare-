@@ -43,7 +43,7 @@ const objects=[
 {x:2.5,y:12.5,name:"SECURITY MONITOR",type:"monitor",used:false},
 {x:14.5,y:2.5,name:"EMERGENCY EXIT",type:"exit",used:false}
 ];
-function resize(){W=canvas.width=Math.max(320,innerWidth);H=canvas.height=Math.max(240,innerHeight);ctx.imageSmoothingEnabled=false}
+function resize(){const scale=.58;W=canvas.width=Math.max(240,Math.floor(innerWidth*scale));H=canvas.height=Math.max(180,Math.floor(innerHeight*scale));ctx.imageSmoothingEnabled=false}
 addEventListener('resize',resize);resize();
 function wall(x,y){let mx=Math.floor(x),my=Math.floor(y);if(mx<0||my<0||my>=map.length||mx>=map[0].length)return true;if(door&&mx===12&&my===5)return false;return map[my][mx]==='#'}
 function say(t){msg.textContent=t;msg.style.opacity=1;msgTimer=3.2}
@@ -91,7 +91,7 @@ function drawMinimap(){
  m.save();m.translate(pxm,pym);m.rotate(dir);
  m.fillStyle='#e8f2e7';m.beginPath();m.moveTo(cell*.34,0);m.lineTo(-cell*.22,-cell*.2);m.lineTo(-cell*.12,0);m.lineTo(-cell*.22,cell*.2);m.closePath();m.fill();m.restore();
 }
-function render(){ctx.fillStyle='#080d0b';ctx.fillRect(0,0,W,H);let g=ctx.createLinearGradient(0,0,0,H/2);g.addColorStop(0,'#050807');g.addColorStop(1,'#202a22');ctx.fillStyle=g;ctx.fillRect(0,0,W,H/2);let f=ctx.createLinearGradient(0,H/2,0,H);f.addColorStop(0,'#252c24');f.addColorStop(1,'#080b09');ctx.fillStyle=f;ctx.fillRect(0,H/2,W,H/2);cast();drawObjects();drawStalker();if(panic>0){ctx.fillStyle='rgba(65,5,4,'+(panic*.12)+')';ctx.fillRect(0,0,W,H)}let vignette=ctx.createRadialGradient(W/2,H/2,H*.12,W/2,H/2,H*.8);vignette.addColorStop(0,'transparent');vignette.addColorStop(1,'rgba(0,0,0,.68)');ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);drawMinimap()}
+function render(){ctx.fillStyle='#080d0b';ctx.fillRect(0,0,W,H);let g=ctx.createLinearGradient(0,0,0,H/2);g.addColorStop(0,'#050807');g.addColorStop(1,'#202a22');ctx.fillStyle=g;ctx.fillRect(0,0,W,H/2);let f=ctx.createLinearGradient(0,H/2,0,H);f.addColorStop(0,'#252c24');f.addColorStop(1,'#080b09');ctx.fillStyle=f;ctx.fillRect(0,H/2,W,H/2);cast();drawObjects();drawStalker();if(panic>0){ctx.fillStyle='rgba(65,5,4,'+(panic*.12)+')';ctx.fillRect(0,0,W,H)}let vignette=ctx.createRadialGradient(W/2,H/2,H*.12,W/2,H/2,H*.8);vignette.addColorStop(0,'transparent');vignette.addColorStop(1,'rgba(0,0,0,.68)');ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);\n// Subtle CRT scanlines reinforce the low-resolution survival-horror look.\nctx.fillStyle='rgba(0,0,0,.13)';for(let yy=1;yy<H;yy+=3)ctx.fillRect(0,yy,W,1);\ndrawMinimap()}
 // Unified movement engine: sub-stepped circular collision with independent axis sliding.
 function canOccupy(x,y){
  const r=.19;
