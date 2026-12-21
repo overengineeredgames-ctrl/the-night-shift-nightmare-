@@ -17,7 +17,7 @@
 <script>
 (()=>{
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),overlay=document.getElementById('overlay'),msg=document.getElementById('message');
-let W=0,H=0,playing=false,px=2.5,py=2.5,dir=0,stamina=100,elapsed=0,terminal=false,door=false,clipboard=false,finished=false,keys={},joy={x:0,y:0},lookPointer=null,lastTouchX=0,lastTouchY=0,lastTime=0,msgTimer=0,depth=[],stalker={x:13.5,y:13.5,active:false},nextScare=24,scareCount=0,panic=0;
+let W=0,H=0,playing=false,px=2.5,py=2.5,dir=Math.PI/2,stamina=100,elapsed=0,terminal=false,door=false,clipboard=false,finished=false,keys={},joy={x:0,y:0},lookPointer=null,lastTouchX=0,lastTouchY=0,lastTime=0,msgTimer=0,depth=[],stalker={x:13.5,y:13.5,active:false},nextScare=24,scareCount=0,panic=0;
 const map=[
 "################",
 "#..............#",
@@ -68,7 +68,7 @@ document.addEventListener('mousemove',e=>{if(document.pointerLockElement===canva
 canvas.addEventListener('click',()=>{if(playing&&matchMedia('(pointer:fine)').matches)canvas.requestPointerLock?.()});
 document.getElementById('interact').addEventListener('click',interact);
 const stick=document.getElementById('stick'),nub=document.getElementById('nub');let stickId=null;stick.addEventListener('pointerdown',e=>{stickId=e.pointerId;stick.setPointerCapture(e.pointerId);moveStick(e)});stick.addEventListener('pointermove',e=>{if(e.pointerId===stickId)moveStick(e)});function moveStick(e){let r=stick.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),m=Math.hypot(dx,dy),lim=40;if(m>lim){dx=dx/m*lim;dy=dy/m*lim}joy.x=dx/lim;joy.y=dy/lim;nub.style.transform='translate('+dx+'px,'+dy+'px)'}function endStick(e){if(e.pointerId===stickId){stickId=null;joy={x:0,y:0};nub.style.transform=''}}stick.addEventListener('pointerup',endStick);stick.addEventListener('pointercancel',endStick);
-document.addEventListener('pointerdown',e=>{if(!playing||e.target.closest('button')||e.target===stick||stick.contains(e.target))return;if(e.pointerType==='touch'&&e.clientX>innerWidth*.42){lookPointer=e.pointerId;lastTouchX=e.clientX;lastTouchY=e.clientY;document.body.setPointerCapture?.(e.pointerId)}});
+document.addEventListener('pointerdown',e=>{if(!playing||e.target.closest('button')||e.target===stick||stick.contains(e.target))return;if(e.pointerType==='touch'&&e.clientX>innerWidth*.42){lookPointer=e.pointerId;lastTouchX=e.clientX;lastTouchY=e.clientY;try{e.target.setPointerCapture?.(e.pointerId)}catch(err){}}});
 document.addEventListener('pointermove',e=>{if(e.pointerId===lookPointer){let dx=e.clientX-lastTouchX;dir+=dx*.008;lastTouchX=e.clientX;lastTouchY=e.clientY}});
 document.addEventListener('pointerup',e=>{if(e.pointerId===lookPointer)lookPointer=null});document.addEventListener('pointercancel',e=>{if(e.pointerId===lookPointer)lookPointer=null});
 document.getElementById('sprint').addEventListener('pointerdown',()=>{keys.ShiftLeft=true});document.getElementById('sprint').addEventListener('pointerup',()=>{keys.ShiftLeft=false});document.getElementById('sprint').addEventListener('pointercancel',()=>{keys.ShiftLeft=false});
